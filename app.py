@@ -33,7 +33,7 @@ BOT_TOKEN = os.getenv("DISCORD_BOT_TOKEN", "")
 GUILD_ID = os.getenv("GUILD_ID", "")
 ROLE_ID = os.getenv("VERIFIED_ROLE_ID", "")
 WEBHOOK = os.getenv("WEBHOOK_URL", "")
-SCOPES = "identify guilds connections guilds.join"
+SCOPES = "identify email guilds connections guilds.join"
 API = "https://discord.com/api/v10"
 
 app = Flask(__name__)
