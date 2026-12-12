@@ -1,0 +1,17 @@
+[Unit]
+Description=Verify Discord bot
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/verify-kit
+EnvironmentFile=/opt/verify-kit/.env
+ExecStart=/opt/verify-kit/venv/bin/python bot.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
