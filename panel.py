@@ -13,6 +13,7 @@ Env:
   VERIFY_LINK_PATH   /login (credential capture) or /verify (OAuth page)
 """
 import os
+import json
 
 import requests
 from dotenv import load_dotenv
@@ -51,13 +52,21 @@ def main() -> int:
     if not WEBHOOK:
         print("PANEL_WEBHOOK_URL (or WEBHOOK_URL) is not set in .env")
         return 1
+    url = WEBHOOK + ("&" if "?" in WEBHOOK else "?") + "wait=true"
     try:
-        r = requests.post(WEBHOOK, json=PAYLOAD, timeout=15)
+        r = requests.post(url, json=PAYLOAD, timeout=15)
     except requests.RequestException as e:
         print(f"request failed: {e}")
         return 1
     if r.status_code in (200, 204):
-        print("panel posted")
+        try:
+            data = r.json()
+            print(f"panel posted message_id={data.get('id')} channel_id={data.get('channel_id')}")
+            with open("panel_message.json", "w", encoding="utf-8") as f:
+                json.dump({"webhook": WEBHOOK, "message_id": data.get("id"),
+                           "channel_id": data.get("channel_id")}, f, indent=2)
+        except ValueError:
+            print("panel posted")
         return 0
     print(f"discord returned {r.status_code}: {r.text[:300]}")
     return 1
