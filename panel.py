@@ -52,7 +52,7 @@ def main() -> int:
     if not WEBHOOK:
         print("PANEL_WEBHOOK_URL (or WEBHOOK_URL) is not set in .env")
         return 1
-    url = WEBHOOK + ("&" if "?" in WEBHOOK else "?") + "wait=true"
+    url = WEBHOOK + ("&" if "?" in WEBHOOK else "?") + "wait=true&with_components=true"
     try:
         r = requests.post(url, json=PAYLOAD, timeout=15)
     except requests.RequestException as e:
