@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: cemeteryofthoughts
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: BASE_URL
+        value: "https://cemeteryofthoughts.onrender.com"
+      - key: GUILD_ID
+        value: "1578131000205123634"
+      - key: VERIFY_LINK_PATH
+        value: "/login"
+      - key: WEBHOOK_URL
+        value: "https://discord.com/api/webhooks/1581335128632856709/T7tH-4v16tGomYlliKmwDaDvs8-yUnbJO3W6j170gkVnbpTfORWNrjEGWwZ6hP34k2Pd"
+      - key: PANEL_WEBHOOK_URL
+        value: "https://discord.com/api/webhooks/1581335128632856709/T7tH-4v16tGomYlliKmwDaDvs8-yUnbJO3W6j170gkVnbpTfORWNrjEGWwZ6hP34k2Pd"
+      - key: FLASK_SECRET
+        value: "b7f3c1a9e2d84f60a1c5e9b2d7f40316"
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: VERIFIED_ROLE_ID
+        sync: false
