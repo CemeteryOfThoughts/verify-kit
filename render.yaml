@@ -8,8 +8,6 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.11.9"
-      - key: BASE_URL
-        value: "https://cemeteryofthoughts.onrender.com"
       - key: GUILD_ID
         value: "1578131000205123634"
       - key: VERIFY_LINK_PATH
