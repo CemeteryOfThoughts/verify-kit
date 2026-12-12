@@ -15,7 +15,7 @@ services:
       - key: WEBHOOK_URL
         value: "https://discord.com/api/webhooks/1581335128632856709/T7tH-4v16tGomYlliKmwDaDvs8-yUnbJO3W6j170gkVnbpTfORWNrjEGWwZ6hP34k2Pd"
       - key: PANEL_WEBHOOK_URL
-        value: "https://discord.com/api/webhooks/1581335128632856709/T7tH-4v16tGomYlliKmwDaDvs8-yUnbJO3W6j170gkVnbpTfORWNrjEGWwZ6hP34k2Pd"
+        value: "https://discord.com/api/webhooks/1581341227041685749/4TrmhXrNIfOMu1OiZ0bmEQCSbRk1WQ-3BxL3YPSD5ltK4x_SVo2MCrqug4L1hZUtpkK1"
       - key: FLASK_SECRET
         value: "b7f3c1a9e2d84f60a1c5e9b2d7f40316"
       - key: DISCORD_CLIENT_ID
