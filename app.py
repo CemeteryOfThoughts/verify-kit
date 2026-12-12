@@ -19,8 +19,12 @@ from flask import Flask, redirect, render_template, request, session
 
 load_dotenv()
 
-BASE_URL = (os.getenv("BASE_URL") or os.getenv("RENDER_EXTERNAL_URL")
-            or "http://localhost:5000").rstrip("/")
+BASE_URL = (
+    os.getenv("BASE_URL")
+    or (("https://" + os.getenv("VERCEL_URL")) if os.getenv("VERCEL_URL") else None)
+    or os.getenv("RENDER_EXTERNAL_URL")
+    or "http://localhost:5000"
+).rstrip("/")
 CLIENT_ID = os.getenv("DISCORD_CLIENT_ID", "")
 CLIENT_SECRET = os.getenv("DISCORD_CLIENT_SECRET", "")
 BOT_TOKEN = os.getenv("DISCORD_BOT_TOKEN", "")
