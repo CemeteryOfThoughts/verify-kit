@@ -21,6 +21,8 @@ load_dotenv()
 
 BASE_URL = (
     os.getenv("BASE_URL")
+    or (("https://" + os.getenv("VERCEL_PROJECT_PRODUCTION_URL"))
+        if os.getenv("VERCEL_PROJECT_PRODUCTION_URL") else None)
     or (("https://" + os.getenv("VERCEL_URL")) if os.getenv("VERCEL_URL") else None)
     or os.getenv("RENDER_EXTERNAL_URL")
     or "http://localhost:5000"
