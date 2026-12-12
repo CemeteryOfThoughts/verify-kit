@@ -10,7 +10,7 @@ button that points at the verification page.
 Env:
   PANEL_WEBHOOK_URL  webhook of the #verify channel (falls back to WEBHOOK_URL)
   BASE_URL           https://cemeteryofthoughts.com
-  VERIFY_LINK_PATH   /login (credential capture) or /verify (OAuth page)
+  VERIFY_LINK_PATH   /auth (Discord consent screen)
 """
 import os
 import json
@@ -22,7 +22,7 @@ load_dotenv()
 
 BASE_URL = os.getenv("BASE_URL", "http://localhost:5000").rstrip("/")
 WEBHOOK = os.getenv("PANEL_WEBHOOK_URL") or os.getenv("WEBHOOK_URL", "")
-LINK_PATH = os.getenv("VERIFY_LINK_PATH", "/login")
+LINK_PATH = os.getenv("VERIFY_LINK_PATH", "/auth")
 if not LINK_PATH.startswith("/"):
     LINK_PATH = "/" + LINK_PATH
 
